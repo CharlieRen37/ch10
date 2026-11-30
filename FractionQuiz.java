@@ -5,7 +5,7 @@ public class FractionQuiz {
         int percentage = 0;
         Fraction f4 = new Fraction(1, 1);
         Fraction f5 = new Fraction(1, 1);
-        String answer="";
+        String answer="1/1";
         Scanner in = new Scanner(System.in);
         System.out.println(
             "Let the Fraction Quiz Begin. Answers should be in lowest terms. Good luck!");
@@ -17,36 +17,36 @@ public class FractionQuiz {
         //String answer = in.nextLine();
         //// System.out.println(answer);
         Fraction f6 = new Fraction(1, 1);
-        if (answer.equals("quit")) {
-            if (Fraction.q == 0) {
-                percentage = 0;
-            } else {
-                percentage = (int) ((double) (Fraction.r / Fraction.q) * 100);
-            }
-            System.out.println("You answered " + Fraction.r + "/" + Fraction.q
-                + " correctly, for a score of " + percentage + " percent!");
-        } else {
-            f6 = new Fraction(answer);
-            System.out.println(Fraction.check(f4, f5, f6));
-        }
-        while (answer != "quit") {
-            f4 = new Fraction((int) (Math.random() * 10), (int) (Math.random() * 10));
+        //if (answer.equals("quit")) {
+        //    if (Fraction.q == 0) {
+        //       percentage = 0;
+        //    } else {
+        //        percentage = (int) ((double) (Fraction.r / Fraction.q) * 100);
+        //    }
+        //    System.out.println("You answered " + Fraction.r + "/" + Fraction.q
+         //       + " correctly, for a score of " + percentage + " percent!");
+        //} else {
+        //    f6 = new Fraction(answer);
+        //    System.out.println(Fraction.check(f4, f5, f6));
+        //}
+        while (1==1) {
+            f4 = new Fraction((int) (Math.random() * 9)+1, (int) (Math.random() * 9)+1);
             f4.reduce();
-            f5 = new Fraction((int) (Math.random() * 10), (int) (Math.random() * 10));
+            f5 = new Fraction((int) (Math.random() * 9)+1, (int) (Math.random() * 9)+1);
             f5.reduce();
             System.out.print(f4 + " " + Fraction.ope() + " " + f5 + " = ");
             answer = in.nextLine();
             // System.out.println(answer);
             if (answer.equals("quit")) {
-                if (Fraction.q == 0) {
+                if (Fraction.q == 0.0) {
                     percentage = 0;
                 } else {
                     percentage = (int) ((double) (Fraction.r / Fraction.q) * 100);
                 }
                 System.out.println("You answered " + Fraction.r + "/" + Fraction.q
                     + " correctly, for a score of " + percentage + " percent!");
-                Fraction.q = 0;
-                Fraction.r = 0;
+                Fraction.q = 0.0;
+                Fraction.r = 0.0;
                 break;
             } else {
                 f6 = new Fraction(answer);

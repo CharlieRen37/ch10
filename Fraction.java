@@ -3,8 +3,8 @@ public class Fraction {
 
     int numerator, denominator;
     public static int sign;
-    public static int q=0;
-    public static int r=0;
+    public static double q=0.0;
+    public static double r=0.0;
 
     // constructors
     public Fraction() { // default constructor (no parameter)
@@ -100,8 +100,8 @@ public class Fraction {
 	
 	public void reduce(){
 		int GCM;
-		int a =getDenom();
-		int b= getNum();
+		int a =Math.abs(getDenom());
+		int b= Math.abs(getNum());
 		while(a!=b){
 			if(a>b){
 				a=a-b;
