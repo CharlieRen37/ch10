@@ -82,6 +82,9 @@ public class Fraction {
         answer.reduce();
         return answer;
     }
+    public double toDouble(){
+		return(((double)(getNum()))/((double)(getDenom())));
+	}
 
     public boolean equals(Fraction f) {
         int a = getDenom();
