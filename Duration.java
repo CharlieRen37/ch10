@@ -13,12 +13,37 @@ public class Duration{
 		setMinute(minutes);
 		setHour(hours);
 	}
-	//public Duration add(Duration o){
-		//get
-		
-	
-	
-	
+	public Duration add(Duration o){
+		Duration a=new Duration(0,0,0);
+		a.setSecond(getSecond()+o.getSecond());
+		a.setMinute(getMinute()+o.getMinute()+a.getMinute());
+		a.setHour(getHour()+o.getHour()+a.getHour());
+		return (a);
+	}
+	public void increment(int secs){
+		int t=getTotalSeconds()+secs;
+		setMinute(0);
+		setHour(0);
+		setSecond(t);
+	}
+	public boolean equals(Duration other){
+		if(getTotalSeconds()==other.getTotalSeconds()){
+			return true;
+		}else{
+			return false;
+		}
+	}
+	public String toString(){
+		if(getMinute()<10&&getSecond()<10){
+			return (getHour()+":"+"0"+getMinute()+":"+"0"+getSecond());
+		}else if(getMinute()>=10&&getSecond()>=10){
+			return (getHour()+":"+getMinute()+":"+getSecond());
+		}else if(getMinute()>=10&&getSecond()<10){
+			return (getHour()+":"+getMinute()+":"+"0"+getSecond());
+		}else{
+			return (getHour()+":"+"0"+getMinute()+":"+getSecond());
+		}
+	}
 	
 	
 	
